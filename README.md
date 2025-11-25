@@ -1,6 +1,6 @@
 # Notes App - SPA приложение для заметок
 
-Приложение для управления заметками с todo-списками, реализованное на Nuxt 3 с использованием Composition API.
+Приложение для управления заметками с todo-списками, реализованное на Nuxt 4 с использованием Composition API.
 
 ## Возможности
 
@@ -19,7 +19,7 @@
 
 ## Технологии
 
-- **Nuxt 3** - Vue.js фреймворк
+- **Nuxt 4** - Vue.js фреймворк
 - **TypeScript** - типизация
 - **Pinia** - state management
 - **SCSS** - стилизация
@@ -48,9 +48,14 @@ docker compose down
 docker-compose down
 ```
 
-## Setup
+## Локальная разработка (без Docker)
 
-Make sure to install dependencies:
+### Требования
+
+- Node.js 20+
+- Yarn (или другой менеджер пакетов)
+
+### Установка зависимостей
 
 ```bash
 # npm
@@ -66,9 +71,9 @@ yarn install
 bun install
 ```
 
-## Development Server
+## Разработка
 
-Start the development server on `http://localhost:3000`:
+Запуск dev-сервера на `http://localhost:3000`:
 
 ```bash
 # npm
@@ -86,7 +91,7 @@ bun run dev
 
 ## Production
 
-Build the application for production:
+Сборка приложения для production:
 
 ```bash
 # npm
@@ -102,7 +107,7 @@ yarn build
 bun run build
 ```
 
-Locally preview production build:
+Локальный предпросмотр production сборки:
 
 ```bash
 # npm
@@ -118,4 +123,43 @@ yarn preview
 bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Дополнительную информацию смотрите в [документации по развертыванию](https://nuxt.com/docs/getting-started/deployment).
+
+## Структура проекта
+
+```
+todos/
+├── app/                          # Исходный код приложения
+│   ├── app.vue                   # Корневой компонент
+│   ├── assets/                   # Ресурсы (стили, изображения)
+│   │   └── styles/
+│   │       └── main.css          # Глобальные стили
+│   ├── components/               # Переиспользуемые компоненты
+│   │   ├── NoteCard.vue          # Карточка заметки
+│   │   ├── TodoItemComponent.vue # Элемент списка задач
+│   │   ├── UiButton.vue          # UI кнопка
+│   │   └── UiModal.vue           # Модальное окно
+│   ├── composables/              # Composable функции
+│   │   ├── useBodyScrollLock.ts  # Блокировка скролла
+│   │   └── useKeyboardShortcuts.ts # Горячие клавиши
+│   ├── pages/                    # Страницы приложения
+│   │   ├── index.vue             # Главная страница (список заметок)
+│   │   └── note/
+│   │       └── [id].vue          # Страница редактирования заметки
+│   ├── stores/                   # Pinia хранилища
+│   │   └── notes.ts              # Store для управления заметками
+│   ├── types/                    # TypeScript типы
+│   │   └── index.ts              # Определения типов
+│   └── utils/                    # Утилиты
+│       ├── formatDate.ts         # Форматирование дат
+│       └── validation.ts         # Валидация данных
+├── public/                       # Статические файлы
+│   └── robots.txt
+├── docker-compose.yaml           # Конфигурация Docker Compose
+├── Dockerfile                    # Конфигурация Docker образа
+├── nuxt.config.ts                # Конфигурация Nuxt
+├── tsconfig.json                 # Конфигурация TypeScript
+├── eslint.config.mjs             # Конфигурация ESLint
+├── package.json                  # Зависимости проекта
+└── README.md                     # Документация
+```
